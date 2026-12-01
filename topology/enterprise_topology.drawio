@@ -1,0 +1,150 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="enterprise-topology-v2" name="Enterprise Topology">
+    <mxGraphModel dx="531" dy="353" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" value="SƠ ĐỒ TOPOLOGY MẠNG DOANH NGHIỆP" vertex="1">
+          <mxGeometry height="40" width="700" x="420" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#666666;" value="BTL2 – Kiến trúc triển khai trên GNS3 | Phân vùng mạng, Firewall/VPN &amp;amp; Giám sát SIEM" vertex="1">
+          <mxGeometry height="25" width="700" x="420" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="external_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingTop=12;fontStyle=1;fontSize=16;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;EXTERNAL ZONE - 192.168.42.0/24" vertex="1">
+          <mxGeometry height="320" width="500" x="20" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dmz_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;verticalAlign=top;align=left;spacingTop=12;fontStyle=1;fontSize=16;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;DMZ – 10.56.1.0/24" vertex="1">
+          <mxGeometry height="260" width="420" x="1120" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="internal_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;verticalAlign=top;align=left;spacingTop=12;fontStyle=1;fontSize=16;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;INTERNAL – 10.56.2.0/24" vertex="1">
+          <mxGeometry height="330" width="420" x="1120" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor_zone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;verticalAlign=top;align=left;spacingTop=12;fontStyle=1;fontSize=16;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;HỆ THỐNG GIÁM SÁT AN NINH – SƠ ĐỒ LOGIC" vertex="1">
+          <mxGeometry height="170" width="1120" x="420" y="892.5" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;GNS3 NAT1&lt;/b&gt;&lt;br&gt;External network&lt;br&gt;DHCP service&lt;br&gt;IP: 192.168.42.1/24 (DHCP)" vertex="1">
+          <mxGeometry height="70" width="220" x="280" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=13;spacing=8;" value="&lt;b&gt;SW-EXT&lt;/b&gt;&lt;br&gt;Layer 2 Switch" vertex="1">
+          <mxGeometry height="65" width="220" x="280" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="extpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;EXT-PC (VPCS)&lt;/b&gt;&lt;br&gt;External test client&lt;br&gt;IP: 192.168.42.205/24 (DHCP)" vertex="1">
+          <mxGeometry height="55" width="220" x="280" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="pfsense" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;fontSize=14;spacing=10;" value="&lt;b&gt;pfSense Firewall / Router&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;WAN – em0&lt;/b&gt;: 192.168.42.44/24 (Static)&lt;br&gt;&lt;b&gt;DMZ – em1&lt;/b&gt;: 10.56.1.254/24&lt;br&gt;&lt;b&gt;LAN – em2&lt;/b&gt;: 10.56.2.254/24&lt;br&gt;&lt;b&gt;OpenVPN Server&lt;/b&gt;:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;10.56.3.0/24&lt;br&gt;+ Suricata IDS/IPS chạy trực tiếp&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;trên WAN, OPT1, LAN&lt;/span&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="390" x="570" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_dmz" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=13;spacing=8;" value="&lt;b&gt;SW-DMZ&lt;/b&gt;&lt;br&gt;Layer 2 Switch" vertex="1">
+          <mxGeometry height="65" width="150" x="1170" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;spacing=8;" value="&lt;b&gt;WEB-SERVER&lt;/b&gt;&lt;br&gt;10.56.1.10/24&lt;br&gt;Gateway: 10.56.1.254" vertex="1">
+          <mxGeometry height="85" width="145" x="1370" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="Bk5WyYQ1HQRkERr_iOmQ-3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.514;exitY=-0.003;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.451;entryY=0.99;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1244.99" y="639.9950000000001" as="sourcePoint" />
+            <mxPoint x="1245.0100000000002" y="609.49" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bk5WyYQ1HQRkERr_iOmQ-7" edge="1" parent="1" source="sw_lan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Bk5WyYQ1HQRkERr_iOmQ-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_lan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=13;spacing=8;" value="&lt;b&gt;SW-LAN&lt;/b&gt;&lt;br&gt;Layer 2 Switch" vertex="1">
+          <mxGeometry height="65" width="150" x="1170" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;EMPLOYEE-PC&lt;/b&gt;&lt;br&gt;10.56.2.10/24&lt;br&gt;Gateway: 10.56.2.254" vertex="1">
+          <mxGeometry height="85" width="145" x="1370" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="remote" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;spacing=8;" value="&lt;b&gt;REMOTE USER&lt;/b&gt;&lt;br&gt;OpenVPN Client" vertex="1">
+          <mxGeometry height="75" width="170" x="570" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="l3G7KrnCPpViyZTprMnY-3" edge="1" parent="1" source="suricata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#D79B00;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=block;endFill=1;" target="agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="suricata" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;SURICATA IDS/IPS (Trên pfSense)&lt;/b&gt;&lt;br&gt;Bắt gói trực tiếp qua libpcap trên 3 giao diện WAN (em0), OPT1 (em1), LAN (em2)" vertex="1">
+          <mxGeometry height="85" width="260" x="500" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="l3G7KrnCPpViyZTprMnY-4" edge="1" parent="1" source="agent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#D79B00;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=block;endFill=1;" target="manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;Syslog (UDP/514) – &lt;br&gt;Firewall Logs &amp;amp; Suricata Alerts&lt;/b&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="850" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;spacing=8;" value="&lt;b&gt;WAZUH MANAGER&amp;nbsp;&amp;amp;&lt;/b&gt;&lt;br&gt;&lt;b&gt;WAZUH DASHBOARD&lt;/b&gt;&lt;br&gt;10.56.2.20&lt;div&gt;Nhận log tập trung từ pfSense, phân tích tương quan sự kiện và hiển thị cảnh báo&lt;/div&gt;" vertex="1">
+          <mxGeometry height="95" width="260" x="1160" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="design_notes" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" value="&lt;p&gt;&lt;b&gt;GHI CHÚ THIẾT KẾ&lt;br&gt;&lt;/b&gt;- Mạng External sử dụng DHCP từ GNS3 NAT để cấp phát địa chỉ IP.&lt;br&gt;- Gateway của mạng DMZ và Internal là các interface tương ứng trên pfSense.&lt;br&gt;-&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Dải IP DMZ = 10.(2411856 mod&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;200).1.0/24 = 10.56.1.0/24.&lt;br&gt;-&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Tập luật IDS (Ruleset): Bắt buộc có ít nhất 1 câu luật (Rule) kiểm tra gói tin chứa&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;chuỗi Hex trong vùng Data/Payload: content: “|&lt;/span&gt;&lt;span class=&quot;fontstyle0&quot; style=&quot;background-color: transparent;&quot;&gt;32 34 31 31 38 35 36&lt;/span&gt;&lt;span class=&quot;fontstyle0&quot; style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;font&gt;|” &lt;/font&gt;&lt;/span&gt;&lt;span class=&quot;fontstyle2&quot; style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;(Chuỗi Hex tương ứng với “2411856”)&lt;/span&gt;&lt;span class=&quot;fontstyle0&quot; style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;.&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="190" width="440" x="40" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="nat_to_extsw" edge="1" parent="1" source="nat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="sw_ext" value="DHCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extpc_to_extsw" edge="1" parent="1" source="extpc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="sw_ext" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extsw_to_fw" edge="1" parent="1" source="sw_ext" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pfsense" value="WAN – em0">
+          <mxGeometry relative="1" x="-0.0412" as="geometry">
+            <mxPoint x="350.00000000000006" y="374.5350000000001" as="sourcePoint" />
+            <mxPoint x="606.5400000000002" y="374.2199999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fw_to_dmzsw" edge="1" parent="1" source="pfsense" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="sw_dmz" value="OPT1 / em1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="365" />
+              <mxPoint x="1040" y="267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dmzsw_to_web" edge="1" parent="1" source="sw_dmz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="web" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fw_to_lansw" edge="1" parent="1" source="pfsense" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="sw_lan" value="LAN / em2">
+          <mxGeometry relative="1" x="0.0961" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="430" />
+              <mxPoint x="1040" y="672.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lansw_to_pc" edge="1" parent="1" source="sw_lan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#555555;" target="employee" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="remote_to_fw" edge="1" parent="1" source="remote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673A6;dashed=1;dashPattern=6 4;" target="pfsense" value="OpenVPN Tunnel (UDP/1194 – TLS 1.2+)&lt;div&gt;Split Tunnel: 10.56.2.0/24 &amp;amp; 10.56.1.10&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="535" />
+              <mxPoint x="655" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fw_to_sensor" edge="1" parent="1" source="pfsense" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D79B00;dashed=1;dashPattern=6 4;" target="suricata" value="&lt;code&gt;Syslog Forwarding (UDP/514)&lt;/code&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="820" />
+              <mxPoint x="625" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;spacing=8;" value="&lt;b&gt;CHÚ GIẢI&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;━━&lt;/font&gt; Network connection&lt;br&gt;&lt;font color=&quot;#9673A6&quot;&gt;- - -&lt;/font&gt; VPN / conceptual connection&lt;br&gt;&lt;font color=&quot;#D79B00&quot;&gt;- - -&lt;/font&gt; Monitoring / log flow" vertex="1">
+          <mxGeometry height="100" width="300" x="40" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="muLYCVk7Luj9ZTFXBBqu-1" edge="1" parent="1" source="internal_zone" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="internal_zone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Bk5WyYQ1HQRkERr_iOmQ-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;WINDOWS-HOST (Cloud1 / eth2)&lt;/b&gt;&lt;div&gt;10.56.2.1/24&lt;br&gt;(Management / pfSense WebGUI)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="220" x="1140" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="Bk5WyYQ1HQRkERr_iOmQ-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;div&gt;&lt;b&gt;WAZUH-MANAGER&lt;/b&gt;&lt;/div&gt;&lt;div&gt;10.56.2.20/24 (Ubuntu Server - Wazuh SIEM &amp;amp; Dashboard)&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="1160" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="l3G7KrnCPpViyZTprMnY-7" edge="1" parent="1" source="l3G7KrnCPpViyZTprMnY-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="sw_ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3G7KrnCPpViyZTprMnY-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=13;spacing=8;" value="&lt;b&gt;KALI-LINUX (Cloud-WAN / VMnet3)&lt;/b&gt;&lt;div&gt;Attacker &amp;amp; OpenVPN Remote Client&lt;/div&gt;&lt;div&gt;IP: 192.168.42.223/24 (DHCP)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="230" x="30" y="352.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

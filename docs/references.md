@@ -1,0 +1,10 @@
+1. Scarfone, K., & Mell, P. (2007). *Guide to Intrusion Detection and Prevention Systems (IDPS)* (NIST Special Publication 800-94). National Institute of Standards and Technology (NIST). https://csrc.nist.gov/publications/detail/sp/800-94/final
+2. Scarfone, K., & Hoffman, P. (2009). *Guidelines on Firewalls and Firewall Policy* (NIST Special Publication 800-41 Rev. 1). National Institute of Standards and Technology (NIST). https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final
+3. The MITRE Corporation. (2025). *MITRE ATT&CK Enterprise Matrix: Network Service Discovery (T1046), Network Denial of Service (T1498), Exploit Public-Facing Application (T1190), and Application Layer Protocol (T1071)*. https://attack.mitre.org/
+4. Lonvick, C. (2001). *The BSD Syslog Protocol* (RFC 3164). Internet Engineering Task Force (IETF). https://datatracker.ietf.org/doc/html/rfc3164
+5. Miao, F., Ma, Y., & Salowey, J. (2009). *Transport Layer Security (TLS) Transport Mapping for Syslog* (RFC 5425). Internet Engineering Task Force (IETF). https://datatracker.ietf.org/doc/html/rfc5425
+6. Netgate. (2025). *pfSense Software Documentation: Firewall, OpenVPN, and Remote Syslog Configuration (Version 2.7.2)*. https://docs.netgate.com/pfsense/en/latest/
+7. Open Information Security Foundation (OISF). (2025). *Suricata User Guide: Rule Format, Sticky Buffers, Thresholding, and Packet Capture Modes*. https://docs.suricata.io/en/latest/
+8. Wazuh, Inc. (2025). *Wazuh Documentation: Log Data Collection, Remote Syslog, Custom Decoders, and Ruleset Syntax*. https://documentation.wazuh.com/current/
+9. The Tcpdump Group. (2025). *Libpcap Architecture and Berkeley Packet Filter (BPF) Packet Capture Manual*. https://www.tcpdump.org/manpages/pcap.3pcap.html
+10. OpenVPN Inc. (2025). *OpenVPN 2.6 Reference Manual: SSL/TLS Remote Access, Split Tunneling, and PKI Management*. https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/

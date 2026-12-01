@@ -1,0 +1,5 @@
+Vùng mạng,Network,Subnet Mask,Prefix,Gateway / Server IP,pfSense Interface,Phương thức cấp IP
+External,192.168.42.0/24 (GNS3 NAT1 / VMnet3),255.255.255.0,/24,192.168.42.1 (NAT1 Gateway) / 192.168.42.44 (pfSense WAN),WAN (em0),Static (pfSense WAN) / DHCP (Client ngoài)
+DMZ,10.56.1.0/24,255.255.255.0,/24,10.56.1.254 (pfSense OPT1),OPT1 (em1),Static
+Internal,10.56.2.0/24,255.255.255.0,/24,10.56.2.254 (pfSense LAN) / 10.56.2.1 (Windows Host - Cloud1/eth2),LAN (em2),Static
+VPN,10.56.3.0/24,255.255.255.0,/24,10.56.3.1 (OpenVPN Server),OpenVPN Server (tun),OpenVPN cấp IP cho client

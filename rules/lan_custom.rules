@@ -1,0 +1,6 @@
+# INTERNAL C2 MALWARE MONITORING
+
+alert tcp 10.56.2.0/24 any -> any any (msg:"CUSTOM C2 HTTP beacon connection to /gate.php"; content:"POST"; content:"/gate.php"; nocase; threshold:type limit, track by_src, count 1, seconds 10; classtype:trojan-activity; sid:1001101; rev:4;)
+alert tcp 10.56.2.0/24 any -> any any (msg:"CUSTOM C2 Bot ID parameter check in traffic"; content:"bot_id="; nocase; threshold:type limit, track by_src, count 1, seconds 10; classtype:trojan-activity; sid:1001102; rev:4;)
+alert udp 10.56.2.0/24 any -> any 53 (msg:"CUSTOM C2 DNS query to test C2 domain"; content:"c2-test"; nocase; threshold:type limit, track by_src, count 1, seconds 10; classtype:trojan-activity; sid:1001103; rev:3;)
+

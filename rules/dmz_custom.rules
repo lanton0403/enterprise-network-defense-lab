@@ -1,0 +1,29 @@
+# Phat hien chuoi dinh danh MSSV
+alert tcp any any -> any !514 (msg:"CUSTOM PAYLOAD Phat hien chuoi Hex MSSV 2411856"; flow:established,to_server; content:"|32 34 31 31 38 35 36|"; threshold:type limit, track by_src, count 1, seconds 10; classtype:policy-violation; sid:1000005; rev:4;)
+
+# Tan cong SQL Injection
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong SQLi UNION SELECT trong URI"; flow:established,to_server; http.uri; content:"union"; nocase; pcre:"/union[\s\+]+(all[\s\+]+)?select/i"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001001; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong SQLi bieu thuc dung boolean trong URI"; flow:established,to_server; http.uri; content:"'"; pcre:"/'[\s\+]*(or|and)[\s\+]+['"]?\w+['"]?[\s\+]*=[\s\+]*['"]?\w+/i"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001002; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong SQLi truy van information_schema hoac ham tre"; flow:established,to_server; http.uri; pcre:"/(information_schema|sleep\(|benchmark\(|load_file\()/i"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001003; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong SQLi UNION SELECT trong than POST"; flow:established,to_server; http.method; content:"POST"; http.request_body; content:"union"; nocase; pcre:"/union[\s\+]+(all[\s\+]+)?select/i"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001004; rev:3;)
+
+# Tan cong Cross-Site Scripting (XSS)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong XSS the script trong URI"; flow:established,to_server; http.uri; content:"<script"; nocase; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001010; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong XSS the script trong than POST"; flow:established,to_server; http.method; content:"POST"; http.request_body; content:"<script"; nocase; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001011; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong XSS su kien HTML trong URI"; flow:established,to_server; http.uri; pcre:"/on(error|load|mouseover|focus|click)[\s\+]*=/i"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001012; rev:3;)
+
+# Do duong dan va truy cap tep nhay cam
+alert http any any -> any any (msg:"CUSTOM WEB Tan cong leo thang thu muc directory traversal"; flow:established,to_server; http.uri.raw; content:"../"; content:"../"; distance:0; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001020; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Truy cap trai phep tep /etc/passwd"; flow:established,to_server; http.uri; content:"/etc/passwd"; threshold:type limit, track by_src, count 1, seconds 5; classtype:web-application-attack; sid:1001021; rev:3;)
+
+# Cong cu quet lo hong (User-Agent)
+alert http any any -> any any (msg:"CUSTOM WEB Phat hien cong cu quet sqlmap qua User-Agent"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; threshold:type limit, track by_src, count 1, seconds 10; classtype:web-application-attack; sid:1001030; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Phat hien cong cu quet Nikto qua User-Agent"; flow:established,to_server; http.user_agent; content:"nikto"; nocase; threshold:type limit, track by_src, count 1, seconds 10; classtype:web-application-attack; sid:1001031; rev:3;)
+alert http any any -> any any (msg:"CUSTOM WEB Phat hien cong cu quet Nmap NSE qua User-Agent"; flow:established,to_server; http.user_agent; content:"Nmap Scripting Engine"; threshold:type limit, track by_src, count 1, seconds 10; classtype:web-application-attack; sid:1001032; rev:3;)
+
+# Do mat khau trang dang nhap
+alert http any any -> any any (msg:"CUSTOM WEB Do mat khau dang nhap brute force POST /login"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"login"; nocase; threshold:type both, track by_src, count 10, seconds 30; classtype:attempted-admin; sid:1001040; rev:3;)
+
+# Tan cong ngap lut tang ung dung Web
+alert http any any -> any any (msg:"CUSTOM DOS Tan cong ngap lut HTTP GET flood"; flow:established,to_server; http.method; content:"GET"; threshold:type both, track by_src, count 100, seconds 10; classtype:attempted-dos; sid:1002004; rev:3;)
+alert tcp any any -> any 80 (msg:"CUSTOM DOS Nghi van tan cong Slowloris header chua hoan chinh"; flow:established,to_server; content:"X-a|3a 20|"; threshold:type both, track by_src, count 20, seconds 30; classtype:attempted-dos; sid:1002005; rev:3;)

@@ -1,0 +1,11 @@
+# Reconnaissance and Port Scanning
+alert tcp any any -> any ![80,443] (msg:"CUSTOM SCAN TCP SYN scan detected"; flags:S; threshold:type limit, track by_src, count 1, seconds 10; classtype:attempted-recon; sid:1000001; rev:6;)
+alert icmp ![192.168.42.44] any -> any any (msg:"CUSTOM SCAN ICMP ping sweep detected"; itype:8; threshold:type both, track by_src, count 10, seconds 10; classtype:network-scan; sid:1000002; rev:3;)
+alert tcp any any -> any any (msg:"CUSTOM SCAN TCP NULL scan detected"; flags:0; threshold:type limit, track by_src, count 1, seconds 10; classtype:attempted-recon; sid:1000003; rev:4;)
+alert tcp any any -> any any (msg:"CUSTOM SCAN TCP XMAS scan detected"; flags:FPU,12; threshold:type limit, track by_src, count 1, seconds 10; classtype:attempted-recon; sid:1000004; rev:4;)
+
+# Denial of Service (DoS)
+alert tcp any any -> any [80,443] (msg:"CUSTOM DOS TCP SYN flood attack detected"; flags:S; threshold:type both, track by_dst, count 200, seconds 5; classtype:attempted-dos; sid:1002001; rev:4;)
+alert udp any any -> any any (msg:"CUSTOM DOS UDP flood attack detected"; threshold:type both, track by_dst, count 1000, seconds 5; classtype:attempted-dos; sid:1002002; rev:4;)
+alert icmp any any -> any any (msg:"CUSTOM DOS ICMP echo flood attack detected"; itype:8; threshold:type both, track by_dst, count 300, seconds 5; classtype:attempted-dos; sid:1002003; rev:4;)
+

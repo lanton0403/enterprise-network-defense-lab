@@ -1,0 +1,32 @@
+# Gitignore for Enterprise Network Defense Lab
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cline rule files (local preference)
+.clinerules
+
+# Heavy media / video files (refer to external links for demo.mp4)
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Temporary files and logs
+*.log
+*.tmp
+temp/
+logs/

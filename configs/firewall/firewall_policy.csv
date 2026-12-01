@@ -1,0 +1,37 @@
+Rule_ID,Order,Interface,Zone_From,Zone_To,Action,Protocol,Source,Source_Port,Destination,Destination_Port,Log,Description,Requirement,Test_Ref,Note
+FW-WAN-00,0,WAN (interface flag),External,any,block (built-in),any,bogon/martian,*,any,*,no,"Block bogon networks (tuy chon interface WAN, khong phai filter rule)",REQ-04,-,Bat bang Interface > WAN > Block bogon networks; KHONG bat Block private networks vi External mo phong dung 192.168.42.0/24 thuoc RFC1918
+FW-WAN-01,10,WAN,External,pfSense (WAN),pass,udp,any,*,WANIP,1194,yes,Cho phep OpenVPN UDP/1194 vao dia chi WAN,REQ-05,VPN-01,"Di kem VPN > OpenVPN > Servers (giao thuc UDP4, cong 1194)"
+FW-WAN-02,20,WAN,External,DMZ,pass,tcp,any,*,WEB_SERVER,80,yes,Cong bo HTTP toi WEB_SERVER qua NAT-01 (WAN:80 -> 10.56.1.10:80),REQ-03,FW-01,Loc sau DNAT nen Destination la WEB_SERVER (10.56.1.10)
+FW-WAN-03,30,WAN,External,DMZ,pass,tcp,any,*,WEB_SERVER,443,yes,Cong bo HTTPS toi WEB_SERVER qua NAT-02 (WAN:443 -> 10.56.1.10:443),REQ-03,FW-02,Khong dung NAT reflection; client noi bo truy cap truc tiep 10.56.1.10
+FW-WAN-04,40,WAN,External,pfSense (WAN),pass,icmp,any,*,WANIP,*,no,Cho phep ICMP echo toi dia chi WAN de chan doan,REQ-02,FW-07,"Chi ICMP, khong mo cac giao thuc quan tri; Suricata sid:1000002 da loai tru 192.168.42.44"
+FW-WAN-05,50,WAN,External,pfSense (WAN),block,tcp,any,*,WANIP,22,yes,Chan SSH quan tri pfSense tu Internet,REQ-04,FW-06,SSH cua pfSense mac dinh tat; rule la lop phong thu bo sung
+FW-WAN-06,60,WAN,External,DMZ,block,any,any,*,DMZ_NET,*,yes,Chan moi truy cap truc tiep WAN -> DMZ ngoai 80/443 da cong bo,REQ-04,"FW-03, FW-04",Dat sau FW-WAN-02/03 nen chi chan phan luu luong con lai; giu nguyen nguyen tac phan vung (khong mo ICMP tu EXT vao DMZ)
+FW-WAN-07,70,WAN,External,Internal,block,any,any,*,LAN_NET,*,yes,Chan tuyet doi WAN -> Internal,REQ-04,FW-05,Khong co bat ky ngoai le nao tu Internet vao mang noi bo
+FW-WAN-08,80,WAN,External,any,block,any,any,*,any,*,yes,Default deny tren WAN (co ghi log),REQ-02,FW-08,Rule cuoi cua tab WAN; cung chan WAN -> dai VPN 10.56.3.0/24
+FW-DMZ-01,10,OPT1 (DMZ),DMZ,pfSense (DMZ),pass,icmp,DMZ_NET,*,PFSENSE_DMZ,*,no,Cho phep ping gateway DMZ 10.56.1.254 (chan doan),REQ-02,FW-09,Khac phuc loi RT-06 do OPT1 mac dinh chan ICMP
+FW-DMZ-02,20,OPT1 (DMZ),DMZ,pfSense (LAN),pass,udp,DMZ_NET,*,PFSENSE_LAN,53,no,Cho phep WEB_SERVER phan giai DNS qua Unbound cua pfSense,REQ-01,FW-10,"Chi toi DNS noi bo, khong mo DNS ra Internet"
+FW-DMZ-03,30,OPT1 (DMZ),DMZ,pfSense (LAN),pass,tcp,DMZ_NET,*,PFSENSE_LAN,53,no,DNS over TCP (fallback) toi Unbound cua pfSense,REQ-01,FW-10,Can cho truy van DNS lon va DNSSEC
+FW-DMZ-04,40,OPT1 (DMZ),DMZ,Internal,block,any,DMZ_NET,*,LAN_NET,*,yes,Chan DMZ -> Internal (ke ca quan tri pfSense),REQ-04,"FW-11, FW-12, FW-22",Yeu cau trong tam: DMZ bi xam nhap khong lan sang LAN
+FW-DMZ-05,50,OPT1 (DMZ),DMZ,VPN,block,any,DMZ_NET,*,VPN_NET,*,yes,Chan DMZ -> dai IP VPN,REQ-04,,Ngan DMZ tan cong nguoc may nguoi dung tu xa
+FW-DMZ-06,60,OPT1 (DMZ),DMZ,External,pass,tcp,WEB_SERVER,*,any,80,yes,Cho phep WEB_SERVER tai ban cap nhat HTTP ra Internet,REQ-03,,Chi 80/443; moi cong khac bi FW-DMZ-08 chan
+FW-DMZ-07,70,OPT1 (DMZ),DMZ,External,pass,tcp,WEB_SERVER,*,any,443,yes,Cho phep WEB_SERVER tai ban cap nhat HTTPS ra Internet,REQ-03,FW-13,Di kem outbound NAT-04
+FW-DMZ-08,80,OPT1 (DMZ),DMZ,any,block,any,any,*,any,*,yes,Default deny tren DMZ (co ghi log),REQ-02,,Rule cuoi cua tab OPT1
+FW-LAN-00,5,LAN,Internal,pfSense (self),pass,tcp,ADMIN_HOST,*,pfSense (self),443,no,Cho phep may quan tri (10.56.2.1) cau hinh pfSense WebGUI,REQ-06,FW-19,Gioi han quyen quan tri WebGUI chi tu ADMIN_HOST
+FW-LAN-01,10,LAN,Internal,DMZ,pass,tcp,LAN_NET,*,WEB_SERVER,80,yes,Internal truy cap HTTP toi Web Server trong DMZ,REQ-03,FW-14,Chi mo dung cong dich vu cua WEB_SERVER
+FW-LAN-02,20,LAN,Internal,DMZ,pass,tcp,LAN_NET,*,WEB_SERVER,443,yes,Internal truy cap HTTPS toi Web Server trong DMZ,REQ-03,FW-15,"Khong mo NAT reflection, dung dinh tuyen truc tiep"
+FW-LAN-03,30,LAN,Internal,DMZ,block,any,LAN_NET,*,DMZ_NET,*,yes,Chan Internal -> DMZ ngoai 80/443 (vi du SSH 22),REQ-04,FW-16,Dat sau FW-LAN-01/02 de chi chan phan con lai
+FW-LAN-04,40,LAN,Internal,VPN,block,any,LAN_NET,*,VPN_NET,*,yes,Chan Internal -> dai IP VPN,REQ-04,,"Dai VPN la pool client, khong phai mang dich vu"
+FW-LAN-05,50,LAN,Internal,pfSense (LAN),pass,udp,LAN_NET,*,PFSENSE_LAN,53,no,DNS noi bo qua Unbound cua pfSense,REQ-01,FW-20,
+FW-LAN-06,60,LAN,Internal,pfSense (LAN),pass,tcp,LAN_NET,*,PFSENSE_LAN,53,no,DNS over TCP (fallback),REQ-01,FW-20,
+FW-LAN-07,70,LAN,Internal,External,pass,tcp,LAN_NET,*,any,80,no,Internal ra Internet HTTP,REQ-03,FW-17,Di kem outbound NAT-03; yeu cau quay ve cua goi tin duoc bao dam boi keep state
+FW-LAN-08,80,LAN,Internal,External,pass,tcp,LAN_NET,*,any,443,no,Internal ra Internet HTTPS,REQ-03,FW-17,
+FW-LAN-09,90,LAN,Internal,External,pass,icmp,LAN_NET,*,any,*,no,Internal ping ra Internet de chan doan,REQ-02,FW-21,Chi ICMP echo; khong mo TCP/UDP khac
+FW-LAN-10,100,LAN,Internal,any,block,any,any,*,any,*,yes,Default deny + loc chieu ra (egress filtering) tren LAN,REQ-02,FW-18,"Chi 80/43/ICMP duoc ra ngoai; FTP, SMTP, RDP ra ngoai bi chan"
+FW-VPN-00a,5,OpenVPN,VPN,DMZ,pass,tcp,VPN_NET,*,WEB_SERVER,443,no,Cho phep VPN client truy cap HTTPS toi WEB_SERVER trong DMZ,REQ-05,VPN-04,Ngoai le dac quyen toi thieu cho dich vu Web trong DMZ
+FW-VPN-00b,6,OpenVPN,VPN,DMZ,pass,tcp,VPN_NET,*,WEB_SERVER,80,no,Cho phep VPN client truy cap HTTP toi WEB_SERVER trong DMZ,REQ-05,VPN-04,Ngoai le dac quyen toi thieu cho dich vu Web trong DMZ
+FW-VPN-01,10,OpenVPN,VPN,pfSense (LAN),block,tcp,VPN_NET,*,PFSENSE_LAN,22,yes,Chan VPN client SSH vao pfSense,REQ-06,,Quan tri thiet bi chi tu LAN
+FW-VPN-02,20,OpenVPN,VPN,pfSense (LAN),block,tcp,VPN_NET,*,PFSENSE_LAN,443,yes,Chan VPN client truy cap WebGUI pfSense,REQ-06,VPN-05,Kiem soat management plane tap trung tai ADMIN_HOST (10.56.2.1)
+FW-VPN-03,30,OpenVPN,VPN,Internal,block,tcp,VPN_NET,*,DB_SERVER,3306,yes,Chan VPN client truy cap truc tiep CSDL 3306,REQ-05,VPN-06,Nguyen tac dac quyen toi thieu cho du lieu nhay cam
+FW-VPN-04,40,OpenVPN,VPN,Internal,pass,any,VPN_NET,*,LAN_NET,*,yes,Remote user truy cap tai nguyen Internal theo chinh sach,REQ-05,VPN-03,Bao gom DNS toi 10.56.2.254; dat sau cac rule chan o tren
+FW-VPN-05,50,OpenVPN,VPN,DMZ,block,any,VPN_NET,*,DMZ_NET,*,yes,Phan vung: chan VPN client truy cap cac dich vu/cong khac cua DMZ,REQ-05,VPN-04,Dat sau FW-VPN-00a/00b nen chi chan cac cong ngoai 80/443 (vi du SSH 22)
+FW-VPN-06,60,OpenVPN,VPN,any,block,any,VPN_NET,*,any,*,yes,Default deny tren tab OpenVPN (khong co Internet qua VPN),REQ-05,VPN-07,Split tunnel: push route 10.56.2.0/24 va 10.56.1.0/24 di qua tunnel

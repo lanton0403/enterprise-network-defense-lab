@@ -1,0 +1,27 @@
+<group name="suricata,pfsense,btl2,">
+  <rule id="100100" level="8">
+    <match>CUSTOM SCAN</match>
+    <description>Suricata IDS: Network reconnaissance and port scanning detected on pfSense</description>
+  </rule>
+
+  <rule id="100101" level="10">
+    <match>CUSTOM DOS</match>
+    <description>Suricata IDS: Denial of Service (DoS) attack detected on pfSense</description>
+  </rule>
+
+  <rule id="100102" level="10">
+    <match>CUSTOM WEB</match>
+    <description>Suricata IDS: Web application attack detected (SQLi/XSS/Traversal)</description>
+  </rule>
+
+  <rule id="100103" level="12">
+    <match>CUSTOM C2</match>
+    <description>Suricata IDS: Malware C2 beacon connection detected</description>
+  </rule>
+
+  <rule id="100104" level="15">
+    <match>CUSTOM PAYLOAD Student ID Hex 2411856 detected</match>
+    <description>Suricata IDS: Student ID Hex payload 2411856 detected on sensor</description>
+  </rule>
+</group>
+

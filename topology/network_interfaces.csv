@@ -1,0 +1,12 @@
+network,device,interface,ip_address,subnet_mask,gateway,allocation,status
+External,NAT1,Gateway,192.168.42.1,255.255.255.0,,DHCP Network,Configured
+External,pfSense,em0 (WAN),192.168.42.44,255.255.255.0,192.168.42.1,Static,Configured
+External,KALI-LINUX,Cloud-WAN (VMnet3),192.168.42.33,255.255.255.0,192.168.42.1,DHCP,Configured
+External,EXT-PC,Ethernet (VPCS),192.168.42.205,255.255.255.0,192.168.42.1,DHCP,Configured
+DMZ,pfSense,em1 (OPT1),10.56.1.254,255.255.255.0,,Static,Configured
+DMZ,WEB-SERVER,Ethernet,10.56.1.10,255.255.255.0,10.56.1.254,Static,Configured
+Internal,pfSense,em2 (LAN),10.56.2.254,255.255.255.0,,Static,Configured
+Internal,ADMIN-HOST (Windows Host),Cloud1 (eth2),10.56.2.1,255.255.255.0,10.56.2.254,Static,Configured
+Internal,EMPLOYEE-PC,Ethernet,10.56.2.10,255.255.255.0,10.56.2.254,Static,Configured
+Internal,WAZUH-MANAGER,Ethernet,10.56.2.20,255.255.255.0,10.56.2.254,Static,Configured
+VPN,OpenVPN Server,tun (Virtual),10.56.3.1,255.255.255.0,,OpenVPN,Configured

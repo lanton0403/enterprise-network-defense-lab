@@ -1,0 +1,39 @@
+dev tun
+persist-tun
+persist-key
+data-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-256-CBC
+data-ciphers-fallback AES-256-CBC
+auth SHA256
+tls-client
+client
+resolv-retry infinite
+remote 192.168.42.44 1194 udp4
+nobind
+verify-x509-name "pfsense-fw1.btl2.local" name
+remote-cert-tls server
+explicit-exit-notify
+
+<ca>
+-----BEGIN CERTIFICATE-----
+[REDACTED_CERTIFICATE_FOR_SECURITY_EXAMPLE]
+-----END CERTIFICATE-----
+</ca>
+<cert>
+-----BEGIN CERTIFICATE-----
+[REDACTED_CERTIFICATE_FOR_SECURITY_EXAMPLE]
+-----END CERTIFICATE-----
+</cert>
+<key>
+-----BEGIN PRIVATE KEY-----
+[REDACTED_PRIVATE_KEY_FOR_SECURITY_EXAMPLE]
+-----END PRIVATE KEY-----
+</key>
+key-direction 1
+<tls-auth>
+#
+# 2048 bit OpenVPN static key (Example Template)
+#
+-----BEGIN OpenVPN Static key V1-----
+[REDACTED_TLS_AUTH_KEY_FOR_SECURITY_EXAMPLE]
+-----END OpenVPN Static key V1-----
+</tls-auth>
